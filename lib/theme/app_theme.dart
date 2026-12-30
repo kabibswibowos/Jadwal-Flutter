@@ -39,13 +39,12 @@ class AppTheme {
           foregroundColor: Colors.white,
           elevation: 0,
         ),
-        tabBarTheme: const TabBarThemeData(
+        tabBarTheme: const TabBarTheme(
           labelColor: Colors.white,
           unselectedLabelColor: Color(0xB3FFFFFF),
           indicatorColor: Colors.white,
           labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
-
         inputDecorationTheme: InputDecorationTheme(
           isDense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
