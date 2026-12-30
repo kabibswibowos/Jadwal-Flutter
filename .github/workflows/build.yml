@@ -26,6 +26,24 @@ jobs:
           cache: true
           check-latest: true
 
+      - name: Ensure Gradle Wrapper 8.9 exists
+        run: |
+          set -e
+          mkdir -p android/gradle/wrapper
+          cat > android/gradle/wrapper/gradle-wrapper.properties <<'EOF'
+          distributionBase=GRADLE_USER_HOME
+          distributionPath=wrapper/dists
+          distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-all.zip
+          zipStoreBase=GRADLE_USER_HOME
+          zipStorePath=wrapper/dists
+          EOF
+
+          if [ ! -f android/gradlew ] || [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+            sudo apt-get update && sudo apt-get install -y gradle
+            (cd android && gradle wrapper --gradle-version 8.9 --distribution-type all)
+          fi
+          chmod +x android/gradlew
+
       - name: Get dependencies
         run: flutter pub get
 
